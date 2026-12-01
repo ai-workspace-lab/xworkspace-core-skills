@@ -22,7 +22,7 @@ class BindingTests(unittest.TestCase):
         self.run_git("init", "-q")
         self.run_git("config", "user.name", "Fixture")
         self.run_git("config", "user.email", "fixture@example.invalid")
-        for domain, name in zip(MODULE.DOMAINS, ("release-check", "restore-check")):
+        for domain, name in zip(MODULE.DOMAINS, ("release-check", "restore-check", "style-check")):
             directory = self.repo / domain / name
             directory.mkdir(parents=True)
             (directory / "SKILL.md").write_text(f"---\nname: {name}\ndescription: fixture\n---\nfirst\n")
@@ -46,6 +46,7 @@ class BindingTests(unittest.TestCase):
         source = self.repo / MODULE.DOMAINS[0] / "release-check/SKILL.md"
         source.write_text(source.read_text() + "uncommitted\n")
         self.assertNotIn("uncommitted", (self.dest / "release-check/SKILL.md").read_text())
+        self.assertTrue((self.dest / "style-check/SKILL.md").is_file())
         self.assertEqual(self.install()["status"], "verified")
 
     def test_update_and_explicit_rollback(self):

@@ -1,6 +1,6 @@
 # 本机 Agent 的版本化全局规范
 
-工程标准和运维管理保留在本仓库维护；本机只发现固定 commit 快照的目录链接。不会随开发工作区修改或 main 前进而静默更新。
+工程标准、运维管理与开发规范保留在本仓库维护；本机只发现固定 commit 快照的目录链接。不会随开发工作区修改或 main 前进而静默更新。
 
 Codex 支持用户级 `~/.agents/skills` 及技能目录 symlink，见[官方技能文档](https://learn.chatgpt.com/docs/build-skills)。其他 Agent 仅在支持相同目录或显式配置该技能根时共享；本工具不改未知 Agent 的配置，也不覆盖现有技能。
 
@@ -14,7 +14,7 @@ python3 scripts/bind_global_standards.py --ref <完整commit-SHA> --apply
 python3 scripts/bind_global_standards.py --check
 ```
 
-覆盖两个域下含 SKILL.md 的技能目录，包含跨目录参考。使用 Git detached worktree 保存完整版本，避免扁平复制破坏相对链接。默认路径：
+覆盖三个域（`engineering-standards`、`operations-management`、`development-standards`）下含 SKILL.md 的技能目录，包含跨目录参考。使用 Git detached worktree 保存完整版本，避免扁平复制破坏相对链接。默认路径：
 
 - `~/.agents/skills/<skill-name>`：Agent 发现入口，目录链接。
 - `~/.agents/skill-sources/xworkspace-core-skills/versions/<SHA>`：固定 Git 快照。
