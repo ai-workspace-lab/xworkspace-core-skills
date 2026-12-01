@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pin the two standards domains to a Git commit and expose directory symlinks."""
+"""Pin the three standards domains to a Git commit and expose directory symlinks."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ import re
 import subprocess
 import tempfile
 
-DOMAINS = ("skills/engineering-standards", "skills/operations-management")
+DOMAINS = ("skills/engineering-standards", "skills/operations-management", "skills/development-standards")
 
 
 def git(repo: Path, *args: str) -> str:
@@ -35,7 +35,7 @@ def catalog(repo: Path, ref: str) -> dict[str, str]:
             raise ValueError(f"missing, mismatched or duplicate skill name: {line}")
         entries[name] = str(path.parent)
     if not entries or not all(any(p.startswith(d + "/") for p in entries.values()) for d in DOMAINS):
-        raise ValueError("both standards domains must contain skills")
+        raise ValueError("all standards domains must contain skills")
     return entries
 
 
