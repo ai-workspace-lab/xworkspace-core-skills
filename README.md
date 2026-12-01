@@ -1,4 +1,4 @@
-[![License](https://img.shields.io/badge/license-MIT-2ea44f.svg)](./LICENSE) [![Python](https://img.shields.io/badge/Python-3.x-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/) [![Author Verified](https://img.shields.io/badge/Author%20Verified-23%20Core%20Standards-critical.svg)](docs/engineering-standards.md) [![Agent Workflows](https://img.shields.io/badge/focus-Agent%20Workflows-7c3aed.svg)](docs/upstream-skills-catalog.md) [![Total Skills](https://img.shields.io/badge/skills-94%20total-blueviolet.svg)](skills)
+[![License](https://img.shields.io/badge/license-MIT-2ea44f.svg)](./LICENSE) [![Python](https://img.shields.io/badge/Python-3.x-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/) [![Author Verified](https://img.shields.io/badge/Author%20Verified-23%20Core%20Standards-critical.svg)](docs/engineering-standards.md) [![Agent Workflows](https://img.shields.io/badge/focus-Agent%20Workflows-7c3aed.svg)](docs/upstream-skills-catalog.md) [![Total Skills](https://img.shields.io/badge/skills-97%20total-blueviolet.svg)](skills)
 
 # XWorkspace Core Skills
 
@@ -9,7 +9,7 @@
 > 
 > 本仓库的核心价值，在于沉淀工程、运维与开发规范。既有工程与运维规范中有 23 项由仓库徽标列为 Author Verified。Agent Team Harness 是待运行验收的协作设计契约。
 > 
-> 1. ⭐ **[工程规范与交付标准 (`skills/engineering-standards/`)](docs/engineering-standards.md)**（14 项自研核心工程规约）
+> 1. ⭐ **[工程规范与交付标准 (`skills/engineering-standards/`)](docs/engineering-standards.md)**（17 项自研核心工程规约 + 1 项待验收 Harness 设计）
 > 2. ⭐ **[运维管理与基础设施治理 (`skills/operations-management/`)](docs/operations-management.md)**（11 项自研运维标准）
 > 3. **[开发规范 (`skills/development-standards/`)](skills/README.md#开发规范)**（7 类技术开发规范与编程范式、经典设计模式、云原生十二要素）
 > 新增功能泳道规范为设计契约，尚无实际部署验收。三权分立规范来自实际权限审查；规范建立与校验通过，不代表生产业务降权、rootless 迁移和审计身份隔离已完成。
@@ -26,7 +26,7 @@
 flowchart TD
     subgraph Core["⭐ 作者亲身实践·总结·验证的核心体系 (First-Party Verified Core)"]
         direction TB
-        ENG["<b>工程规范与交付标准</b><br/>skills/engineering-standards/<br/><i>14 项现有规约 + Agent Team Harness 设计 · 四仓边界 · GitOps</i>"]
+        ENG["<b>工程规范与交付标准</b><br/>skills/engineering-standards/<br/><i>17 项现有规约 + Agent Team Harness 设计 · 四仓边界 · GitOps</i>"]
         OPS["<b>运维管理与生产治理</b><br/>skills/operations-management/<br/><i>11 项自研标准 · 真实灾备 · 凭据零落盘 · SLO 闭环</i>"]
         TOOL["<b>全局规范绑定引擎</b><br/>scripts/bind_global_standards.py<br/><i>不可变 Git 快照绑定至 ~/.agents/skills</i>"]
         ENG --- TOOL
@@ -50,9 +50,9 @@ flowchart TD
 
 | 维度 | 扫描前（旧 README） | 扫描后（更新后） | 变动说明 |
 |---|---|---|---|
-| **纳管 Skill 文件总数** | 31 个 | **94 个** | 按仓库 `skills/` 下的 `SKILL.md` 文件递归计数；包含 8 项开发规范技能 |
+| **纳管 Skill 文件总数** | 31 个 | **97 个** | 按仓库 `skills/` 下的 `SKILL.md` 文件递归计数；包含 8 项开发规范技能与 Batch 1 新增工程规范 |
 | **能力域分类** | 8 个（缺漏 marketplace） | **11 大能力域** | 包含独立的开发规范分类 |
-| **工程规范 (Engineering)** | 12 个 | **14 项现有规范 + 1 项待验收 Harness 设计** | 置顶并串联 `agent-team-harness`、`harness-workflow` 与工程研发交付规范 |
+| **工程规范 (Engineering)** | 12 个 | **17 项现有规范 + 1 项待验收 Harness 设计** | 置顶并串联 `agent-team-harness`、`harness-workflow` 与工程研发交付规范（含 GEO/SEO 审计、双形态 Fluxgate 拆分、Feature-Driven DevOps） |
 | **运维管理 (Operations)** | 仅文字提及 2 个，无表格 | **11 项完整导航表** | 呈现自研运维标准，覆盖系统/DB 身份隔离、灾备、统一 Observability 架构、凭据治理与 SLO 标准 |
 | **市场扩展 (Marketplace)** | 0 个（完全缺失） | **15 个完整导航表** | 上游引用：补全 Office 文档处理、安全审查、Wan 多模态模型、实时翻译等 |
 | **运行时核心 (Workspace Core)** | 仅简要文字说明，无清单 | **24 个（19 OpenClaw + 5 Codex）** | 上游镜像：建立完整的双层来源清册、导航索引与刷新机制 |
@@ -67,7 +67,7 @@ flowchart TD
 
 | 文档分类 | 覆盖范围与内容要点 | 快速入口 |
 |---|---|---|
-| 🌟 **工程规范与交付标准** | 详细展示作者实践总结的 14 项硬核研发规约全景表、解决的痛点及落地执行原则 | [📖 `docs/engineering-standards.md`](docs/engineering-standards.md) |
+| 🌟 **工程规范与交付标准** | 详细展示作者实践总结的 17 项硬核研发规约（+1 项待验收设计）全景表、解决的痛点及落地执行原则 | [📖 `docs/engineering-standards.md`](docs/engineering-standards.md) |
 | 🌟 **运维管理与基础设施治理** | 详细展示展示 11 项运维标准、灾备恢复演练与故障闭环原则 | [📖 `docs/operations-management.md`](docs/operations-management.md) |
 | **开发规范** | 代码设计、语义复用、技术边界与行为验证 | [`skills/development-standards/`](skills/README.md#开发规范) |
 | 🔗 **全局规范绑定引擎** | 详解如何使用 `scripts/bind_global_standards.py` 将核心标准以不可变 Git 快照绑定至本机 `~/.agents/skills` | [📖 `docs/global-agent-standards.md`](docs/global-agent-standards.md) |
