@@ -2,13 +2,13 @@
 
 > **作者亲身实践·深度总结·实战验证的核心工程资产**
 
-本目录当前收录 **18 项工程规范**。其中既有规范按各自证据状态维护；新增的 Agent Team Harness 是待运行验收的协作设计，不因纳入目录而宣称生产验证通过。
+本目录当前收录 **22 项工程规范**。其中既有规范按各自证据状态维护；新增的 Agent Team Harness 是待运行验收的协作设计，不因纳入目录而宣称生产验证通过。
 
 所有标准以 [`harness-workflow`](../skills/engineering-standards/harness-workflow/SKILL.md) 为研发主控总线，实现「工程闭环 × 小步快跑」。
 
 ---
 
-## 18 项工程规范全景表
+## 22 项工程规范全景表
 
 | 规范名称 | 解决的实战痛点与核心机制 | 规范入口 |
 |---|---|---|
@@ -30,6 +30,10 @@
 | **GEO / SEO 全面审计与优化规范** | **自然搜索与 AI 引用可见性**：10 步顾问式审计 SOP（爬取索引/AI 爬虫放行/内链/模板内优化/PSI/JSON-LD/E-E-A-T/Top 10/ChatSEO），附只读线上探针脚本与 Next.js/边缘代理修复映射 | [`skills/engineering-standards/geo-seo-audit/SKILL.md`](../skills/engineering-standards/geo-seo-audit/SKILL.md) |
 | **非核心服务双形态拆分与 Fluxgate 混合调度** | **边缘降本与零内存冷备**：非核心微服务从 IAM 剥离，Edge Worker Free（`weight 100`）+ Go 冷备（`replicas: 0`）协同 Traefik v3 `TraefikService` failover，含 Vault KV 边界与 JWKS 离线验签 | [`skills/engineering-standards/dual-form-fluxgate-split-delivery/SKILL.md`](../skills/engineering-standards/dual-form-fluxgate-split-delivery/SKILL.md) |
 | **AI 辅助 Feature-Driven GitOps 交付** | **无服务网格轻量多环境交付**：Shared SIT / Feature SIT / 双轨 UAT（Current & Verified）/ PROD 不可变 `ReleaseManifest` 晋级与 11 步生命周期门禁 | [`skills/engineering-standards/ai-assisted-devops-delivery/SKILL.md`](../skills/engineering-standards/ai-assisted-devops-delivery/SKILL.md) |
+| **AI Aggregator 架构规范与安全交付** | **多账号池解耦网关**：Caddy 双层认证 + New API 路由映射 + CPA 单层池化 + Vault KV/tmpfs/单写者 CAS + Serverless 演进架构 | [`skills/engineering-standards/ai-aggregator-delivery/SKILL.md`](../skills/engineering-standards/ai-aggregator-delivery/SKILL.md) |
+| **XWorkmate Workspace 与三级记忆交付** | **L1/L2/L3 记忆与工作区聚合**：QMD + PostgreSQL/pgvector + L3 存储四层拆分（IaC/GitOps/Playbook/Shell），凭据零落盘、不进日志与端口冲突规避 | [`skills/engineering-standards/xworkmate-workspace-delivery/SKILL.md`](../skills/engineering-standards/xworkmate-workspace-delivery/SKILL.md) |
+| **事务邮件投递双平面规范** | **凭据平面与 DNS 平面交汇**：Vault → Secret Manager → STARTTLS 与 GitOps DNS 对账器（apex TXT 保护、单 SPF 合一、空 DKIM 跳过）顺序门禁 | [`skills/engineering-standards/xworkmate-email-delivery/SKILL.md`](../skills/engineering-standards/xworkmate-email-delivery/SKILL.md) |
+| **多云隔离自托管代际交付规范** | **阶段 A–G 多云孤立代际切换**：只读盘点、IaC State 按池隔离、单向账号/订阅幂等迁移、`Caddy -> Xray Unix socket` 多架构滚动、Doco-CD 手工验收与事后流水线对齐 | [`skills/engineering-standards/selfhost-multicloud-isolated-delivery/SKILL.md`](../skills/engineering-standards/selfhost-multicloud-isolated-delivery/SKILL.md) |
 
 ---
 
