@@ -12,11 +12,12 @@
 > 1. ⭐ **[工程规范与交付标准 (`skills/engineering-standards/`)](docs/engineering-standards.md)**（14 项自研核心工程规约）
 > 2. ⭐ **[运维管理与基础设施治理 (`skills/operations-management/`)](docs/operations-management.md)**（11 项自研运维标准）
 > 3. **[开发规范 (`skills/development-standards/`)](skills/README.md#开发规范)**（7 类技术开发规范与编程范式、经典设计模式、云原生十二要素）
+> 4. **[增长、SEO / GEO 与付费广告 (`skills/growth-web-seo-ads/`)](skills/growth-web-seo-ads/README.md)**（3 项第一方 MIT 规范：多域名 SEO/GEO/AI Bot 治理、付费广告平台接入与归因、10 步 GEO/SEO 审计 SOP）
 > 新增功能泳道规范为设计契约，尚无实际部署验收。三权分立规范来自实际权限审查；规范建立与校验通过，不代表生产业务降权、rootless 迁移和审计身份隔离已完成。
 > 
 > 配套自研了 **[版本化全局规范绑定引擎 (`scripts/bind_global_standards.py`)](docs/global-agent-standards.md)**，通过 Git Detached Worktree 技术将已纳入绑定清单的核心规范以不可变快照锁定并注入本机 `~/.agents/skills`，彻底杜绝环境与分支切换漂移。
 > 
-> **除上述三类自研规范外，仓库内的其余能力域（内容生产工作流、Marketplace 市场生态、OpenClaw/Codex 运行时包等）均为引用或镜像自上游开源社区与官方运行时的技能包**，作为统一 Workspace 的分发与使用聚合层。
+> **除上述第一方自研规范外，仓库内的其余能力域（内容生产工作流、Marketplace 市场生态、OpenClaw/Codex 运行时包等）均为引用或镜像自上游开源社区与官方运行时的技能包**，作为统一 Workspace 的分发与使用聚合层。
 
 ---
 
@@ -70,6 +71,7 @@ flowchart TD
 | 🌟 **工程规范与交付标准** | 详细展示作者实践总结的 14 项硬核研发规约全景表、解决的痛点及落地执行原则 | [📖 `docs/engineering-standards.md`](docs/engineering-standards.md) |
 | 🌟 **运维管理与基础设施治理** | 详细展示展示 11 项运维标准、灾备恢复演练与故障闭环原则 | [📖 `docs/operations-management.md`](docs/operations-management.md) |
 | **开发规范** | 代码设计、语义复用、技术边界与行为验证 | [`skills/development-standards/`](skills/README.md#开发规范) |
+| **增长、SEO / GEO 与付费广告** | 第一方 MIT 规范：四层多域名 SEO/GEO 与 AI Bot 治理、四大广告平台接入与归因隔离、10 步 GEO/SEO 审计 SOP | [`skills/growth-web-seo-ads/`](skills/growth-web-seo-ads/README.md) |
 | 🔗 **全局规范绑定引擎** | 详解如何使用 `scripts/bind_global_standards.py` 将核心标准以不可变 Git 快照绑定至本机 `~/.agents/skills` | [📖 `docs/global-agent-standards.md`](docs/global-agent-standards.md) |
 | 📦 **上游引用生态技能包** | 涵盖内容生产（18）、Marketplace 市场精选（15）与 Workspace Core 运行时镜像（24）的完整分类表格 | [📖 `docs/upstream-skills-catalog.md`](docs/upstream-skills-catalog.md) |
 | 🛡️ **质量验证与工程支持** | 单元测试运行方法（`unittest`）、Release 分支门禁规范、产物隔离契约（`artifact-ignore.md`）与示例工程模板 | [📖 `docs/quality-and-engineering.md`](docs/quality-and-engineering.md) |

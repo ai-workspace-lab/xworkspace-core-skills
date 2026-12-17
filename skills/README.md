@@ -8,6 +8,7 @@
 >   - `engineering-standards/`：包含 14 项现有工程研发与交付规范，以及 1 项待运行验收的 Agent Team Harness 协作设计（Harness 工作流、Issue/PR 溯源、四仓执行归属、多环境发布、GitOps 等）。
 >   - `operations-management/`：包含 11 项自研运维标准（真实灾备演练、统一可观测性架构、故障变更管理、Vault 凭据零落盘、Vault ESO TLS 证书同步与网关治理、DNS 边缘平滑切流、SLO 告警等）。
 > - **自研开发规范**：`development-standards/` 收录 7 类技术开发规范，以及编程范式、经典设计模式和云原生十二要素。
+> - **自研增长、SEO/GEO 与付费广告规范**：[`growth-web-seo-ads/`](growth-web-seo-ads/README.md)（MIT）收录 3 项面向多域名矩阵治理、付费广告接入与 10 步 GEO/SEO 审计的规范。
 > - 📦 **上游引用与镜像生态**：其余分类（多模态内容生产链路、Marketplace 市场技能、Workspace Core 运行时镜像、开源 Vendored 技能）均为引用或镜像自上游社区与运行时的生态包。
 
 | Category | 性质归属 | 用途说明 |
@@ -15,6 +16,7 @@
 | ⭐ `engineering-standards/` | **自研核心；新 Harness 待运行验收** | 研发交付规范、发布治理、多环境隔离、代际升级与合规标准（14 项现有规约 + 1 项协作设计） |
 | ⭐ `operations-management/` | **作者实战验证核心** | 容灾备份、变更管理、Vault 凭据与 OIDC 治理、Vault ESO TLS 证书对账、网络边缘与 SLO（11 项标准，含系统/DB 三权分立、统一可观测性架构、Vault ESO TLS 证书治理） |
 | `development-standards/` | **自研开发规范** | 代码结构、语义复用、技术边界与行为验证，详见下方开发规范入口 |
+| [`growth-web-seo-ads/`](growth-web-seo-ads/README.md) | **自研规范（MIT）** | 多域名 SEO/AEO/GEO 与 AI Bot 治理、四大付费广告接入与归因隔离、10 步 GEO/SEO 全面审计 SOP（3 项） |
 | `content-planning/` | 上游引用（HyperFrames） | 选题拆解、图文连载、内容排期 |
 | `video-production/` | 上游引用（HyperFrames） | AI 新闻快报、长图讲解视频、产品介绍视频与爆款视频逐镜理解 |
 | `image-production/` | 上游引用（HyperFrames） | 连续风格科技长图 PNG / 信息图素材生成 |
@@ -43,6 +45,16 @@
 | Ansible Playbook / Role | [Playbook 与 Role 开发](development-standards/ansible-playbook/SKILL.md) |
 | GitHub Actions | [工作流、Action 与复用边界](development-standards/github-actions/SKILL.md) |
 | 范式和模式选型 | [编程范式](development-standards/programming-paradigms/SKILL.md) · [设计模式选择表](development-standards/programming-paradigms/references/design-pattern-map.md) · [云原生十二要素](development-standards/programming-paradigms/references/twelve-factor.md) · [命名、可读性与轻量扩展](development-standards/programming-paradigms/references/naming-and-clarity.md) |
+
+## 增长、SEO / GEO 与付费广告
+
+[`growth-web-seo-ads/`](growth-web-seo-ads/README.md) 为第一方 MIT 技能分类，覆盖多域名矩阵治理、付费广告接入与网站技术审计：
+
+| 场景 | 技能入口 |
+|---|---|
+| 多域名 SEO / AEO / GEO 与 AI Bot 治理 | [四层多域名矩阵、robots/llms.txt 与 WAF 治理](growth-web-seo-ads/multi-domain-seo-geo-ai-bot-governance/SKILL.md) |
+| 付费广告接入与追踪隔离 | [Google / ChatGPT / X / Reddit Ads 开户、UTM 与 5 步复盘](growth-web-seo-ads/paid-ads-platform-onboarding/SKILL.md) |
+| 全面 GEO / SEO 审计 | [10 步顾问式审计 SOP 与只读探针](growth-web-seo-ads/geo-seo-audit/SKILL.md) |
 
 ## Artifact Sync
 

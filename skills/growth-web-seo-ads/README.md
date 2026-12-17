@@ -1,0 +1,22 @@
+# Growth, Web SEO/GEO & Paid Ads (`growth-web-seo-ads`)
+
+一套面向多域名 SaaS 与 AI 产品矩阵的 **第一方（MIT）** 增长、搜索引擎/生成式引擎优化（SEO / AEO / GEO）、AI 爬虫边缘治理与付费广告归因规范。
+
+- **License**: [MIT](../../LICENSE) — Copyright (c) `ai-workspace-lab`
+- **适用栈**: Next.js App Router / OpenNext / Cloudflare Workers & WAF / GA4 + GTM + Adspirer / 通用 Web 站点
+
+## Skills Catalog
+
+| Skill | 用途 | 核心能力 |
+| :--- | :--- | :--- |
+| [`multi-domain-seo-geo-ai-bot-governance`](./multi-domain-seo-geo-ai-bot-governance/SKILL.md) | 四层多域名 SEO / AEO / GEO 与 AI Bot 治理规范 | 定义品牌主域、平台主站、控制台与独立产品域的 Canonical / JSON-LD / 动态 Sitemap & `llms.txt` 边界、AI 爬虫分级与 Cloudflare WAF 防护 |
+| [`paid-ads-platform-onboarding`](./paid-ads-platform-onboarding/SKILL.md) | 四大付费广告平台接入、追踪隔离与 5 步复盘闭环 | 覆盖 Google Ads、ChatGPT Ads、X Ads、Reddit Ads 的预算门槛、UTM 规范、GTM/GA4 多域隔离、合规红线与浪费预算清理 |
+| [`geo-seo-audit`](./geo-seo-audit/SKILL.md) | 资深顾问式 10 步 GEO / SEO 全面审计 SOP | 覆盖证据驱动规则、反浪费黑名单、步骤 0–9 全流程、E-E-A-T 核查、JSON-LD 模板、标准报告模板与只读线上探针 [`seo_probe.sh`](./geo-seo-audit/scripts/seo_probe.sh) |
+
+## Quick Start
+
+对任意目标站点运行只读技术探针（采集重定向、`robots.txt`、`sitemap.xml`、404 与 Raw HTML SEO/GEO 信号）：
+
+```bash
+bash geo-seo-audit/scripts/seo_probe.sh https://example.com
+```
