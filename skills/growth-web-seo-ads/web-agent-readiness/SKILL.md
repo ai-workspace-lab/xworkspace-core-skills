@@ -32,12 +32,12 @@ description: >-
 | **Level 2 · 技术基础 (3)** | 8 | `Auth.md` | `GET /auth.md` | 返回 `200 text/markdown; charset=utf-8`，清晰说明公开 OAuth2/OIDC/API Token 接入流程，零密钥与零私有路径泄露 |
 | **Level 3 · 高级集成 (8)** | 9 | `OAuth Discovery` | `GET /.well-known/oauth-authorization-server` (RFC 8414) & `/.well-known/openid-configuration` (OIDC) | 返回 `200 application/json`，包含 `issuer`、`authorization_endpoint`、`token_endpoint`、`jwks_uri`、PKCE `S256` 等标准字段 |
 | **Level 3 · 高级集成 (8)** | 10 | `OAuth Protected Resource` | `GET /.well-known/oauth-protected-resource` (RFC 9728) | 返回 `200 application/json`，声明 `resource`、`authorization_servers`、`bearer_methods_supported` 与 `resource_documentation` |
-| **Level 3 · 高级集成 (8)** | 11 | `A2A Agent Card` | `GET /.well-known/agent.json` | 返回 `200 application/json`，符合 Agent2Agent Card 规范（`name`、`url`、`version`、`capabilities`、`skills`） |
-| **Level 3 · 高级集成 (8)** | 12 | `Skills Index` | `GET /.well-known/agent-skills/index.json` | 返回 `200 application/json`，列出公开可发现技能的 `name`、`type`、`description`、`url` 与 `authRequired` |
-| **Level 3 · 高级集成 (8)** | 13 | `MCP Server Card` | `GET /.well-known/mcp/server-card.json` | 返回 `200 application/json`，描述 `serverInfo`、`protocolVersion`、传输端点与能力清单（未开放实时端点时不声明死链） |
-| **Level 3 · 高级集成 (8)** | 14 | `Web Bot Auth` | RFC 9421 HTTP Message Signatures (`Signature` / `Signature-Input` / 公钥目录) | 支持基于 RFC 9421 的加密请求签名验签（或公开声明 `/.well-known/http-message-signatures-directory` 策略）以替代脆弱 UA/IP 信任 |
-| **Level 3 · 高级集成 (8)** | 15 | `DNS-AID` | DNS Service Discovery (`_agents` / SVCB / TXT 记录) | 按域名 DNS 记录声明可用的 Agent 端点、协议与发现入口，支持无 HTTP 预探的零跳发现 |
-| **Level 3 · 高级集成 (8)** | 16 | `WebMCP` | 浏览器端 `navigator.modelContext` / 声明式工具暴露 | 公开 Web 应用向嵌入式或浏览器侧 Agent 暴露结构化工具上下文与调用契约 |
+| **Level 3 · 高级集成 (8)** | 11 | `A2A Agent Card` | `GET /.well-known/agent-card.json`（可选兼容别名 `agent.json`） | 返回 `200 application/json`，包含 `name`、`version`、`description`、`supportedInterfaces`（服务 URL 与传输协议）、`capabilities`、`skills`（含 `id`、`name`、`description`） |
+| **Level 3 · 高级集成 (8)** | 12 | `Skills Index` | `GET /.well-known/agent-skills/index.json` (RFC v0.2.0) | `$schema` 为 `https://schemas.agentskills.io/discovery/0.2.0/schema.json`，每项含 `name`（小写字母/数字/连字符）、`type`（`skill-md` 或 `archive`）、`description`、`url` 与 `digest`（`sha256:{hex}`） |
+| **Level 3 · 高级集成 (8)** | 13 | `MCP Server Card` | `GET /.well-known/mcp/server-card.json` (SEP-1649) | 返回 `200 application/json`，描述 `serverInfo`（`name`, `version`）、传输 `endpoint`（如 Streamable HTTP 的 `/mcp`）与 `capabilities`（`tools`, `resources`, `prompts`；未开放实时端点时不声明死链） |
+| **Level 3 · 高级集成 (8)** | 14 | `Web Bot Auth` | `GET /.well-known/http-message-signatures-directory` (RFC 9421) | 发布含至少 1 个公钥的 **JWKS**；Bot/Agent 出站请求携带签名及 `Signature-Agent`、`Signature-Input` 头，支持加密验签替代脆弱 UA/IP 信任 |
+| **Level 3 · 高级集成 (8)** | 15 | `DNS-AID` | `_agents` 命名空间 `SVCB`/`HTTPS` 记录 + DNSSEC | 在 `_index._agents.<domain>` / `_a2a._agents.<domain>` 发布 ServiceMode `SVCB` 或 `HTTPS` 记录（含 `alpn`、`port`、实验 `keyNNNNN` 参数），并启用 **DNSSEC** |
+| **Level 3 · 高级集成 (8)** | 16 | `WebMCP` | 浏览器端 `navigator.modelContext.registerTool()` | 页面加载时注册工具（`name`, `description`, `inputSchema`, `execute`）暴露搜索/导航/检索动作，并绑定 `AbortController` 信号用于卸载清理 |
 | **Optional · 商务 (5)** | 17 | `ACP` | Agentic Commerce Protocol | 暴露面向 Agent 的商品浏览、结账会话与状态机标准接口 |
 | **Optional · 商务 (5)** | 18 | `AP2 Protocol` | Agent Payments Protocol | 支持基于可验证授权凭证（Mandate）的 Agent 委托支付协议 |
 | **Optional · 商务 (5)** | 19 | `MPP` | Machine Payments Protocol | 支持面向机器调用方的标准化微支付/按次计费协议发现与协商 |
@@ -88,7 +88,7 @@ description: >-
     <https://example.com/auth.md>; rel="describedby"; type="text/markdown",
     <https://example.com/.well-known/oauth-authorization-server>; rel="oauth-authorization-server",
     <https://example.com/.well-known/openid-configuration>; rel="openid-configuration",
-    <https://example.com/.well-known/agent.json>; rel="agent-card"; type="application/json"
+    <https://example.com/.well-known/agent-card.json>; rel="agent-card"; type="application/json"
    ```
    - 实现建议：将构造逻辑抽离到共享纯函数（如 `@/lib/agent-readiness` 中的 `buildDiscoveryLinkHeader(origin: string)`），避免在多个页面或路由文件中重复拼接。
 
@@ -105,7 +105,7 @@ description: >-
              { "href": "https://example.com/auth.md", "type": "text/markdown" }
            ],
            "service-desc": [
-             { "href": "https://example.com/.well-known/agent.json", "type": "application/json" }
+             { "href": "https://example.com/.well-known/agent-card.json", "type": "application/json" }
            ],
            "status": [
              { "href": "https://example.com/healthz", "type": "application/json" }
@@ -130,24 +130,23 @@ description: >-
    | `/.well-known/openid-configuration` | OIDC Discovery 1.0 | 在 RFC 8414 基础上补充 `userinfo_endpoint`, `subject_types_supported: ["public"]`, `id_token_signing_alg_values_supported: ["RS256"]`, `claims_supported` |
    | `/.well-known/oauth-protected-resource` | RFC 9728 | `resource`（当前公开 Origin）, `authorization_servers`（数组，指向权威 `issuer`）, `bearer_methods_supported: ["header"]`, `scopes_supported`, `resource_documentation`（指向 `/auth.md`） |
 
-2. **A2A Agent Card (`/.well-known/agent.json`)**：
+2. **A2A Agent Card (`/.well-known/agent-card.json`)**：
+   `/.well-known/agent.json` 可保留作兼容别名，规范入口须为 `/.well-known/agent-card.json` 并声明 `supportedInterfaces`：
    ```json
    {
      "name": "Example Platform Agent",
      "description": "Public discovery card for Example Platform capabilities.",
-     "url": "https://example.com",
      "version": "1.0.0",
-     "documentationUrl": "https://example.com/llms.txt",
+     "supportedInterfaces": [
+       {
+         "url": "https://example.com/a2a",
+         "protocolBinding": "HTTP+JSON"
+       }
+     ],
      "capabilities": {
        "streaming": false,
        "pushNotifications": false
      },
-     "authentication": {
-       "schemes": ["Bearer", "OAuth2"],
-       "credentials": "https://example.com/auth.md"
-     },
-     "defaultInputModes": ["text/plain", "application/json"],
-     "defaultOutputModes": ["text/markdown", "application/json"],
      "skills": [
        {
          "id": "public-catalog",
@@ -159,23 +158,23 @@ description: >-
    ```
 
 3. **Agent Skills Index (`/.well-known/agent-skills/index.json`)**：
+   严格遵循 Agent Skills Discovery RFC v0.2.0，`type` 须为 `"skill-md"` 或 `"archive"`，且必填 `digest: "sha256:{hex}"`：
    ```json
    {
-     "$schema": "https://schemas.agentskills.io/index/v0.2.0.json",
-     "version": "0.2.0",
+     "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
      "skills": [
        {
          "name": "platform-discovery",
-         "type": "documentation",
+         "type": "skill-md",
          "description": "Discover public docs, API catalog, and authentication requirements.",
-         "url": "https://example.com/llms.txt",
-         "authRequired": false
+         "url": "https://example.com/.well-known/agent-skills/platform-discovery/SKILL.md",
+         "digest": "sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
        }
      ]
    }
    ```
 
-4. **MCP Server Card (`/.well-known/mcp/server-card.json`)**：
+4. **MCP Server Card (`/.well-known/mcp/server-card.json`, SEP-1649)**：
    ```json
    {
      "serverInfo": {
@@ -190,7 +189,8 @@ description: >-
      },
      "capabilities": {
        "tools": { "listChanged": false },
-       "resources": { "subscribe": false }
+       "resources": { "subscribe": false },
+       "prompts": { "listChanged": false }
      },
      "authentication": {
        "required": true,
@@ -201,8 +201,9 @@ description: >-
    > 若当前站点尚未开放实时 `/mcp` HTTP 传输端点，应在 `server-card.json` 中如实声明只读发现能力或规划状态，**严禁**声明不可达的死链作为可用工具端点。
 
 5. **Web Bot Auth (RFC 9421) / DNS-AID / WebMCP 与 Optional 商务协议**：
-   - **Web Bot Auth (RFC 9421)**：当允许已验证自动 Agent 访问受保护或高频路由时，优先采用 RFC 9421 HTTP Message Signatures 验签（`Signature`、`Signature-Input`、`Signature-Agent` / 公钥目录），避免仅靠 `User-Agent` 字符串放行。
-   - **DNS-AID / WebMCP**：按服务阶段渐进补齐 `_agents` DNS SVCB/TXT 服务发现记录与浏览器 `navigator.modelContext` 工具注册。
+   - **Web Bot Auth**：在 `/.well-known/http-message-signatures-directory` 发布含 ≥1 个公钥的 JWKS，出站 Bot 请求携带 `Signature-Agent` 与 `Signature-Input`。
+   - **DNS-AID / WebMCP**：在 `_agents` 命名空间发布启用 DNSSEC 的 `SVCB`/`HTTPS` 记录，并在浏览器加载时通过 `navigator.modelContext.registerTool()` + `AbortController` 暴露页面工具。
+   - **完整 8 项 Level 3 协议契约、DNS/TS 示例与 `isitagentready.com` 校验字段**详见：[references/level3-advanced-integration.md](./references/level3-advanced-integration.md)。
    - **Optional 商务（ACP / AP2 / MPP / UCP / x402）**：仅当业务存在机器自动化询价、结账或按次付费 API 时按需实现，不作为普通内容/文档站点的强制阻塞项。
 
 ---
@@ -268,11 +269,11 @@ for ep in oauth-authorization-server openid-configuration oauth-protected-resour
   curl -sS "${ORIGIN}/.well-known/${ep}" | python3 -m json.tool
 done
 
-echo "=== 6. Level 3: A2A Agent Card, Skills Index & MCP Server Card ==="
-for ep in agent.json agent-skills/index.json mcp/server-card.json; do
+echo "=== 6. Level 3: A2A Agent Card, Skills Index, MCP Card & Web Bot Auth ==="
+for ep in agent-card.json agent.json agent-skills/index.json mcp/server-card.json http-message-signatures-directory; do
   echo "--- /.well-known/${ep} ---"
   curl -sS -D - "${ORIGIN}/.well-known/${ep}" | grep -iE "^(HTTP/|content-type:)"
-  curl -sS "${ORIGIN}/.well-known/${ep}" | python3 -m json.tool
+  curl -sS "${ORIGIN}/.well-known/${ep}" | python3 -m json.tool || true
 done
 
 echo "=== 7. Multi-Domain Canonical Origin Spot-Check (${PLATFORM_ORIGIN}) ==="
@@ -282,7 +283,7 @@ curl -sSI "${PLATFORM_ORIGIN}/" | grep -i "^link:" | grep -F "${PLATFORM_ORIGIN}
 
 ### 2. 可选公共扫描验证：`POST https://isitagentready.com/api/scan`
 
-除源站直连验收外，可调用 `isitagentready.com` 开放扫描 API 做外部视角回归核验（重点确认 `checks.discoverability.robotsTxt.status === "pass"` 与 `checks.discoverability.sitemap.status === "pass"`）：
+除源站直连验收外，可调用 `isitagentready.com` 开放扫描 API 做外部视角回归核验（覆盖 Level 1–3 已知 10 项断言路径）：
 
 ```bash
 TARGET_URL="${1:-https://example.com}"
@@ -293,13 +294,23 @@ curl -sS -X POST "https://isitagentready.com/api/scan" \
   | node -e '
     const fs = require("fs");
     const data = JSON.parse(fs.readFileSync(0, "utf8"));
-    const checks = data.checks || {};
-    const disc = checks.discoverability || {};
+    const c = data.checks || {};
+    const statusMap = {
+      "discoverability.robotsTxt": c.discoverability?.robotsTxt?.status,
+      "discoverability.sitemap": c.discoverability?.sitemap?.status,
+      "discoverability.dnsAid": c.discoverability?.dnsAid?.status,
+      "discovery.oauthDiscovery": c.discovery?.oauthDiscovery?.status,
+      "discovery.oauthProtectedResource": c.discovery?.oauthProtectedResource?.status,
+      "discovery.a2aAgentCard": c.discovery?.a2aAgentCard?.status,
+      "discovery.agentSkills": c.discovery?.agentSkills?.status,
+      "discovery.mcpServerCard": c.discovery?.mcpServerCard?.status,
+      "discovery.webMcp": c.discovery?.webMcp?.status,
+      "botAccessControl.webBotAuth": c.botAccessControl?.webBotAuth?.status,
+    };
     console.log("Score / Summary:", data.score ?? "n/a", data.summary ?? "");
-    console.log("robotsTxt:", disc.robotsTxt?.status);
-    console.log("sitemap:", disc.sitemap?.status);
-    if (disc.robotsTxt?.status !== "pass" || disc.sitemap?.status !== "pass") {
-      console.error("Discoverability check failed:", JSON.stringify(disc, null, 2));
+    console.table(statusMap);
+    if (statusMap["discoverability.robotsTxt"] !== "pass" || statusMap["discoverability.sitemap"] !== "pass") {
+      console.error("Core discoverability check failed:", JSON.stringify(c.discoverability, null, 2));
       process.exit(1);
     }
   '
@@ -316,9 +327,15 @@ curl -sS -X POST "https://isitagentready.com/api/scan" \
   - [RFC 9727 — `api-catalog` Well-Known URI](https://www.rfc-editor.org/rfc/rfc9727)
   - [RFC 8288 — Web Linking (`Link` HTTP Header)](https://www.rfc-editor.org/rfc/rfc8288)
   - [RFC 8414 — OAuth 2.0 Authorization Server Metadata](https://www.rfc-editor.org/rfc/rfc8414) & [RFC 9728 — OAuth 2.0 Protected Resource Metadata](https://www.rfc-editor.org/rfc/rfc9728)
-  - [RFC 9421 — HTTP Message Signatures (Web Bot Auth)](https://www.rfc-editor.org/rfc/rfc9421)
+  - [OpenID Connect Discovery 1.0](http://openid.net/specs/openid-connect-discovery-1_0.html)
+  - [A2A Protocol Specification](https://a2a-protocol.org/latest/specification/) & [Agent Discovery](https://a2a-protocol.org/latest/topics/agent-discovery/)
+  - [Agent Skills Discovery RFC v0.2.0](https://github.com/cloudflare/agent-skills-discovery-rfc)
+  - [MCP Server Card (SEP-1649)](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2127)
+  - [IETF WebBotAuth WG](https://datatracker.ietf.org/wg/webbotauth/about/) & [RFC 9421 — HTTP Message Signatures](https://www.rfc-editor.org/rfc/rfc9421)
+  - [WebMCP API](https://webmachinelearning.github.io/webmcp/)
 - **公共验收与 Agent 生态参考**：
   - [`isitagentready.com`](https://isitagentready.com/)（公共 Agent Readiness 扫描器与 Skill 参考规范）
 - **可选边缘增强文档（非必需、无套餐绑定）**：
   - [Cloudflare Markdown for Agents（可选边缘转换参考）](https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/)
   - [Cloudflare AI Crawl Control（可选边缘爬虫观测/规则参考）](https://developers.cloudflare.com/bots/additional-configurations/ai-crawl-control/)
+  - [Cloudflare Access (Zero Trust Identity)](https://developers.cloudflare.com/cloudflare-one/identity/) & [Web Bot Auth on Cloudflare](https://developers.cloudflare.com/bots/reference/bot-verification/web-bot-auth/)
