@@ -283,6 +283,8 @@ curl -sSI "${PLATFORM_ORIGIN}/" | grep -i "^link:" | grep -F "${PLATFORM_ORIGIN}
 
 ### 2. 可选公共扫描验证：`POST https://isitagentready.com/api/scan`
 
+- **标准化输出模板**：需要面向团队输出 **4 层 21 项评估表（支持任意自定义域名）与 Sprint 1–3 拆解方案** 时，直接套用 [references/scan-report-template.md](./references/scan-report-template.md)。
+
 除源站直连验收外，可调用 `isitagentready.com` 开放扫描 API 做外部视角回归核验（覆盖 Level 1–3 已知 10 项断言路径）：
 
 ```bash
