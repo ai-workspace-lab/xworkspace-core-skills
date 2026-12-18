@@ -12,6 +12,8 @@ description: >-
 
 本规范定义 **Example Corp** 旗下公司品牌主站、基础 SaaS 平台 Core 服务与各独立在线产品域名之间的 **SEO / AEO / GEO 权责边界、爬虫访问策略、结构化数据标准与上线验收清单**。
 
+> **Agent Readiness 配套技能**：若涉及 Cloudflare Agent Readiness Diagnostics（Level 1–3 + Optional Commerce，共 21 项检查）、源站 `Accept: text/markdown` 内容协商、RFC 8288 `Link` 发现头、RFC 9727 `api-catalog`、`/auth.md`、OAuth/OIDC 元数据、A2A `agent.json`、Skills Index 与 MCP Server Card 落地，请协同参考 [`cloudflare-agent-readiness`](../cloudflare-agent-readiness/SKILL.md)。
+
 ---
 
 ## 一、四层多域名战略矩阵（Single Domain Role Contract）
