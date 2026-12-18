@@ -12,6 +12,7 @@
 | [`multi-domain-seo-geo-ai-bot-governance`](./multi-domain-seo-geo-ai-bot-governance/SKILL.md) | 四层多域名 SEO / AEO / GEO 与 AI Bot 治理规范 | 定义品牌主域、平台主站、控制台与独立产品域的 Canonical / JSON-LD / 动态 Sitemap & `llms.txt` 边界、AI 爬虫分级与 Cloudflare WAF 防护 |
 | [`paid-ads-platform-onboarding`](./paid-ads-platform-onboarding/SKILL.md) | 四大付费广告平台接入、追踪隔离与 5 步复盘闭环 | 覆盖 Google Ads、ChatGPT Ads、X Ads、Reddit Ads 的预算门槛、UTM 规范、GTM/GA4 多域隔离、合规红线与浪费预算清理 |
 | [`geo-seo-audit`](./geo-seo-audit/SKILL.md) | 资深顾问式 10 步 GEO / SEO 全面审计 SOP | 覆盖证据驱动规则、反浪费黑名单、步骤 0–9 全流程、E-E-A-T 核查、JSON-LD 模板、标准报告模板与只读线上探针 [`seo_probe.sh`](./geo-seo-audit/scripts/seo_probe.sh) |
+| [`cloudflare-agent-readiness`](./cloudflare-agent-readiness/SKILL.md) | Cloudflare Agent Readiness Level 1–3 + Commerce 实施与验收规范 | 覆盖 4 层 21 项诊断矩阵、源站 `Accept: text/markdown` 内容协商、RFC 8288 `Link` 发现头、RFC 9727 API Catalog、`/auth.md`、OAuth/OIDC/Protected Resource、A2A Agent Card、Agent Skills Index 与 MCP Server Card |
 
 ## Quick Start
 
